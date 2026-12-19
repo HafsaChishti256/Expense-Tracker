@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Personal Expense Tracker</h1>
+    <p class="sub">Add your expenses, filter by category and see where your money goes.</p>
+
+    <form id="expense-form">
+      <input name="title" type="text" placeholder="Title (e.g. Lunch)" aria-label="Title">
+      <input name="amount" type="number" step="0.01" placeholder="Amount" aria-label="Amount">
+      <select id="category" name="category" aria-label="Category"></select>
+      <input name="date" type="date" aria-label="Date">
+      <button type="submit">Add Expense</button>
+    </form>
+    <p id="error" class="error" role="alert"></p>
+
+    <div class="stats">
+      <div><span>Total</span><strong id="total">Rs 0.00</strong></div>
+      <div><span>Highest</span><strong id="highest">No expenses yet</strong></div>
+    </div>
+
+    <label for="filter">Filter by category:</label>
+    <select id="filter"><option value="All">All</option></select>
+
+    <h2>Expenses</h2>
+    <ul id="expense-list"></ul>
+    <h2>Summary by category</h2>
+    <ul id="summary"></ul>
+  </main>
+  <script src="expenses.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
